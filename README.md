@@ -9,6 +9,17 @@ Nitro/Cloudflare), React 19, and Tailwind-tokened CSS. Commerce is powered by
 the live Shopify storefront JSON with a committed catalog snapshot as a
 resilient fallback.
 
+## Site design agent
+
+`.claude/agents/lab-site-designer.md` is a reusable Claude Code agent for auditing
+and refining lionassbitch.com. Start a session with it using
+`claude --agent lab-site-designer`, or ask Claude to "use the lab-site-designer
+agent". It confirms which code serves the live domain first, proposes before it
+builds, and does not deploy, merge or touch payments. Its read-only check also
+runs alone and needs Playwright: `node scripts/site-check.mjs`.
+
+> This repository is not the source of the current lionassbitch.com homepage.
+
 ## THE WITNESS RECORD (separate application)
 
 `witness-record/` contains a standalone, self-contained web application: a

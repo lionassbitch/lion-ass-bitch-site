@@ -47,3 +47,6 @@ next-env.d.ts
 
 # typescript build info
 *.tsbuildinfo
+
+# output of scripts/site-check.mjs
+/site-check/
