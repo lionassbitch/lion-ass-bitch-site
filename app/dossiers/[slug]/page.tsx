@@ -50,6 +50,47 @@ export default async function DossierPage({ params }: Params) {
         </div>
       </header>
 
+      {dossier.reveal ? (
+        <section className="section wrap reveal" aria-labelledby="reveal-title">
+          <div className="reveal__stage">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={dossier.reveal.poster}
+              aria-describedby="reveal-title"
+            >
+              <source src={dossier.reveal.src} type="video/mp4" />
+              <track
+                kind="captions"
+                srcLang="en"
+                label="English"
+                src={dossier.reveal.captions}
+                default
+              />
+            </video>
+          </div>
+          <div className="reveal__copy">
+            <p className="eyebrow" style={{ color: `var(${dossier.aura})` }}>
+              Character reveal · fifteen seconds
+            </p>
+            <h2 id="reveal-title">Unsealed.</h2>
+            <ol className="reveal__lines">
+              {dossier.reveal.lines.map((entry) => (
+                <li key={entry.index}>
+                  <span>
+                    {entry.index}
+                    <small>{entry.label}</small>
+                  </span>
+                  <p>{entry.line}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="reveal__sign">A character of Lion Ass Bitch, by Eddie Colón.</p>
+          </div>
+        </section>
+      ) : null}
+
       <section className="section wrap">
         <div className="feature">
           <div className="feature__media">

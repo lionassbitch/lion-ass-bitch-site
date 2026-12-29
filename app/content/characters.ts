@@ -17,6 +17,12 @@ export type Dossier = {
   verses: string[];
   traits: { label: string; value: string }[];
   wears: string;
+  reveal?: {
+    src: string;
+    poster: string;
+    captions: string;
+    lines: { index: string; label: string; line: string }[];
+  };
 };
 
 export const dossiers: Dossier[] = [
@@ -46,6 +52,18 @@ export const dossiers: Dossier[] = [
     ],
     wears:
       "The Ancestors Crest and the Sacred Lion Crest — armor for the days the world tests whether you meant it.",
+    reveal: {
+      src: "/promo/pryde-unsealed.mp4",
+      poster: "/promo/pryde-unsealed-poster.jpg",
+      captions: "/promo/pryde-unsealed.vtt",
+      lines: [
+        { index: "01", label: "Name", line: "Pryde. The Lion." },
+        { index: "02", label: "The naming", line: "They named the insult." },
+        { index: "03", label: "The answer", line: "He answered as a crown." },
+        { index: "04", label: "The law", line: "Take up your space." },
+        { index: "05", label: "The record", line: "Not up for a vote." },
+      ],
+    },
   },
   {
     slug: "kickz",
