@@ -72,6 +72,7 @@ export const siteIndex: { group: string; blurb: string; links: NavLink[] }[] = [
       { href: "/voguejitsu", label: "Voguejitsu", note: "A living discipline" },
       { href: "/frequency", label: "Frequency", note: "Transmissions & dispatches" },
       { href: "/void", label: "Registry Void", note: "Scroll through the filing" },
+      { href: "/perfector", label: "Prompt Perfector", note: "Turn a rough brief into a working prompt" },
       { href: "/contact", label: "Contact & Support", note: "Reach the studio" },
     ],
   },

@@ -63,6 +63,7 @@ app/
     catalog.ts            Shopify fetch + Relic model, category taxonomy,
                           money formatter, fallback snapshot.
     search.ts             Content-derived page index for site search.
+    prompt-perfector.ts   Local prompt engine: score, diagnose, rewrite.
 
   content/                Reusable content models (the CMS-in-code layer):
     characters.ts         Character dossiers (Pryde / Kickz / Khemetz).
@@ -81,11 +82,13 @@ app/
     ArchiveExplorer.tsx   Client-side category filtering.
     SearchExplorer.tsx    Client-side search over relics + canon.
     ContactForm.tsx       Validated message form (mailto / Instagram).
+    PromptPerfector.tsx   Draft in, scored rewrite out. Runs in the browser.
     Analytics.tsx         Env-gated privacy analytics loader.
 
   Routes: /  /archive  /archive/[handle]  /creed  /mythos  /dossiers
           /dossiers/[slug]  /frequency  /frequency/[slug]  /exsuvera
           /founder  /contact  /labrynth  /search  /voguejitsu  /void
+          /perfector
           + sitemap.ts, robots.ts, not-found.tsx
 ```
 
