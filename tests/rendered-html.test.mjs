@@ -22,6 +22,9 @@ const { dossiers, getDossier } = await import(appUrl("content/characters.ts"));
 const { transmissions, getTransmission } = await import(appUrl("content/frequency.ts"));
 const { buildPageIndex } = await import(appUrl("lib/search.ts"));
 const { primaryNav, siteIndex, site } = await import(appUrl("lib/site.ts"));
+const { perfectPrompt, detectTarget, scorePrompt } = await import(
+  appUrl("lib/prompt-perfector.ts")
+);
 const catalogSnapshot = (await import(appUrl("catalog-snapshot.ts"))).default;
 
 const SHOP_DOMAIN = site.shop.domain;
@@ -136,10 +139,53 @@ test("navigation and search index contain only valid internal links", () => {
     index.some((record) => record.href === "/void"),
     "search index must include Registry Void",
   );
+  assert.ok(
+    siteIndex.some((section) => section.links.some((link) => link.href === "/perfector")),
+    "LABrynth index must include /perfector",
+  );
+  assert.ok(
+    index.some((record) => record.href === "/perfector"),
+    "search index must include Prompt Perfector",
+  );
   for (const record of index) {
     assert.ok(record.href.startsWith("/"), `search record must be internal: ${record.href}`);
     assert.ok(record.title && record.summary && record.kind);
   }
+});
+
+test("the prompt perfector engine scores, diagnoses, and rewrites a draft", () => {
+  assert.equal(detectTarget("make a cool picture of a lion"), "image");
+  assert.equal(detectTarget("fix this typescript function"), "code");
+
+  const before = scorePrompt("make a cool picture of a lion", "image");
+  assert.ok(before.total < 55, "a vague draft should score low");
+
+  const result = perfectPrompt({
+    draft: "make a cool picture of a lion",
+    target: "auto",
+    audience: "editorial lookbook",
+    constraints: "no text in the image",
+    tone: "nocturnal gold and black",
+  });
+
+  assert.equal(result.target, "image");
+  assert.match(result.perfected, /SOURCE BRIEF/);
+  assert.match(result.perfected, /make a cool picture of a lion/i);
+  assert.match(result.perfected, /NEGATIVE/);
+  assert.match(result.perfected, /editorial lookbook/);
+  assert.match(result.perfected, /no text in the image/);
+  assert.ok(result.scoreAfter.total > result.scoreBefore.total);
+  assert.ok(result.findings.some((finding) => finding.id === "vague"));
+
+  const again = perfectPrompt({ draft: result.perfected, target: "image" });
+  assert.equal(
+    again.perfected.match(/^ROLE$/gm)?.length,
+    1,
+    "a second pass must not nest another ROLE block",
+  );
+  assert.match(again.perfected, /make a cool picture of a lion/i);
+
+  assert.throws(() => perfectPrompt({ draft: "short" }), /short sentence/);
 });
 
 test("the live Shopify catalog is reachable and maps to relics", async () => {

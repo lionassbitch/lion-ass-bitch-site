@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/labrynth",
     "/voguejitsu",
     "/void",
+    "/perfector",
   ].map((path) => ({
     url: `${BASE}${path}`,
     changeFrequency: "weekly" as const,

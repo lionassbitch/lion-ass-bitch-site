@@ -93,6 +93,15 @@ export function buildPageIndex(): PageRecord[] {
       keywords:
         "void registry scroll 3d alley door 22 crystals pyramid city cinematic noir",
     },
+    {
+      href: "/perfector",
+      title: "Prompt Perfector",
+      summary:
+        "A local engine that scores a rough brief and rewrites it into a working prompt.",
+      kind: "Institution",
+      keywords:
+        "prompt perfector engine rewrite brief image video code writing analysis",
+    },
   ];
 
   for (const dossier of dossiers) {
